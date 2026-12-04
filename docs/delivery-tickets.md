@@ -11,7 +11,7 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 |---|---|---|---|
 | KB-01 | Define the pilot question set | — | A support lead supplies 20 real questions with expected answers, sources or handoff, and audience. Include exact terms, paraphrases, a private exception, and a future policy change. |
 | KB-02 | Prototype authoring, reading, and review | — | Three non-technical users try finding a policy, writing an answer, and reviewing a suggestion. Revise confusing labels or layouts before freezing shared controls. |
-| KB-03 | Establish Laravel Rust foundation | — | A pinned build serves a Vue page through Inertia, runs a PostgreSQL migration, checks an authorization policy, and completes a queued job in staging. |
+| KB-03 | Establish Laravel Rust foundation | — | A pinned build serves a React page through Inertia, runs a PostgreSQL migration, checks an authorization policy, and completes a queued job in staging. |
 | KB-04 | Add login, invitations, and collection roles | 03 | An owner invites a teammate and assigns scoped access. Direct links and navigation enforce the same permissions. Removing membership revokes access. |
 | KB-05 | Ship article editor and reader | 02, 04 | A contributor can start from a FAQ, procedure, policy, or blank page, save and resume a draft, assign an owner, and attach evidence. Readers get a legible article with headings and a stable link. |
 | KB-06 | Approve and version internal articles | 05 | A reviewer approves a revision. Readers get the currently effective version. Future-dated changes take effect on schedule. History records who approved each change. Restoring a revision records a new decision. |

@@ -10,7 +10,30 @@
 <section id="invoice" hidden><span class="label">Internal edition</span><h2>Request an invoice copy</h2><p class="lead">Direct the customer to Billing → Invoices. They can open a paid invoice and download a receipt.</p></section>
 <section id="review" class="split" hidden><div><span class="label review">Awaiting review</span><h2>Clarify who can approve a refund</h2><div class="change old"><small>Current wording</small><p>Send the request to a manager.</p></div><div class="change"><small>Proposed wording</small><p>Send the request to the support manager.</p></div></div><aside class="side"><span class="meta">Suggested by</span><p>Support assistant</p><span class="meta">Affects</span><p>Internal edition</p><span class="meta">Evidence</span><p>Billing operations manual, §4</p></aside></section>
 <section id="public" hidden><span class="label">Acme Help Center</span><h2>What happens when I cancel?</h2><p class="lead">You can cancel anytime. Your account stays active through the end of your paid billing period.</p><p class="rule">Source · Cancellation policy, customer edition</p></section></div>
-<section class="guide"><h2>Brand identity</h2><div class="rules"><div><b>Deskbook</b><p>Company knowledge for people and agents.</p></div><div><b>Internal workspace</b><p>Pair the company name with Deskbook, as in “Acme Deskbook.”</p></div><div><b>Public help center</b><p>Use the customer’s own name and colors, as in “Acme Help Center.” Harbor Blue is the default palette.</p></div></div></section><section class="guide"><h2>Visual language</h2><div class="swatches"><span><i style="--c:var(--ink)"></i> Ink <b data-value="ink">#142F46</b></span><span><i style="--c:var(--canvas)"></i> Canvas <b data-value="canvas">#EFF5F9</b></span><span><i style="--c:var(--accent)"></i> Selected <b data-value="accent">#165C91</b></span><span><i style="--c:#ffe8b8"></i> Pending #FFE8B8</span></div><div class="rules"><div><b>Type</b><p>Roboto sets the titles, 20 px short answers, and 16 px instructions. Roboto Mono sets revision labels and color values.</p></div><div><b>Structure</b><p>Tabs sit on one continuous reading surface. Keep ownership and evidence in a narrow margin that moves below the article on mobile.</p></div><div><b>Color</b><p>The accent marks the selected view and proposed text. Amber marks a pending decision. Every status carries a written label.</p></div></div></section></main><script>
+<section class="guide"><h2>Brand identity</h2><div class="rules"><div><b>Deskbook</b><p>Company knowledge for people and agents.</p></div><div><b>Internal workspace</b><p>Pair the company name with Deskbook, as in “Acme Deskbook.”</p></div><div><b>Public help center</b><p>Use the customer’s own name and colors, as in “Acme Help Center.” Harbor Blue is the default palette.</p></div></div></section><section class="guide"><h2>Visual language</h2><div class="swatches"><span><i style="--c:var(--ink)"></i> Ink <b data-value="ink">#142F46</b></span><span><i style="--c:var(--canvas)"></i> Canvas <b data-value="canvas">#EFF5F9</b></span><span><i style="--c:var(--accent)"></i> Selected <b data-value="accent">#165C91</b></span><span><i style="--c:#ffe8b8"></i> Pending #FFE8B8</span></div><div class="rules"><div><b>Type</b><p>Roboto sets the titles, 20 px short answers, and 16 px instructions. Roboto Mono sets revision labels and color values.</p></div><div><b>Structure</b><p>Tabs sit on one continuous reading surface. Keep ownership and evidence in a narrow margin that moves below the article on mobile.</p></div><div><b>Color</b><p>The accent marks the selected view and proposed text. Amber marks a pending decision. Every status carries a written label.</p></div></div></section>
+
+<section class="guide" aria-labelledby="account-and-draft-patterns">
+  <h2 id="account-and-draft-patterns">Account setup and drafting</h2>
+  <p>Use the Harbor Blue palette, Roboto typography, dark header, and white reading surface shown above for account setup and drafting.</p>
+  <div class="rules">
+    <div>
+      <b>Account and workspace forms</b>
+      <p>Use a single-column white sheet with persistent field labels and one accent-colored primary action. Show validation messages in text next to the affected fields.</p>
+      <p>The “Create a workspace” form uses a “Workspace name” field and a “Create workspace” button.</p>
+    </div>
+    <div>
+      <b>Draft editor</b>
+      <p>Keep title and article content on one white sheet. Show the Draft label in text. Put “Save draft” first and keep “Cancel” secondary. Place a draft conflict message next to the save controls.</p>
+      <p>The “Edit draft” sheet uses “Title” and “Article content” fields followed by “Save draft” and “Cancel.”</p>
+    </div>
+    <div>
+      <b>Draft reader and search</b>
+      <p>Adapt the Article and Find an answer examples above. Use the Draft label on the reader, show matching drafts on the search sheet, and place the empty state in the results area.</p>
+      <p>Show “No drafts match your search” in the results area when there are no matches.</p>
+    </div>
+  </div>
+</section>
+</main><script>
 const choices = [...document.querySelectorAll('[data-choice]')];
 function selectPalette(choice) {
   document.documentElement.dataset.palette = choice;
