@@ -2,7 +2,9 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::{PreventRequestForgery, Throttle};
 use laravel::prelude::*;
 
-use crate::http::handlers::{articles, registrations, sessions, workspaces};
+use crate::http::handlers::{
+    articles, collection_articles, collection_contributors, registrations, sessions, workspaces,
+};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -26,6 +28,16 @@ pub fn routes(route: &mut Router) {
         route.get("/articles/{article}", articles::show);
         route.get("/articles/{article}/edit", articles::edit);
         route.put("/articles/{article}", articles::update);
+        route.get("/collections/{collection}/articles", collection_articles::index);
+        route.post("/collections/{collection}/articles", collection_articles::store);
+        route.put(
+            "/collections/{collection}/contributors/{user}",
+            collection_contributors::store,
+        );
+        route.delete(
+            "/collections/{collection}/contributors/{user}",
+            collection_contributors::destroy,
+        );
     });
 
     route

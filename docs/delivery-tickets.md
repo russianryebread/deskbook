@@ -10,7 +10,7 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 | Work | Status | Verified or remaining |
 |---|---|---|
 | KB-03 Foundation | In progress | React pages, session authentication, authorization, and migrations are covered by local HTTP tests. PostgreSQL and the staging queue job still need verification. |
-| KB-04 Workspace access | In progress | Owners can sign in and create a private workspace. New workspaces get a General collection. A SQLite upgrade test verified that existing drafts move into General with their article IDs, contents, and edit versions intact. Invitations, collection roles, and membership removal remain open. |
+| KB-04 Workspace access | In progress | Owners can grant or revoke contributor access for an existing account through authenticated collection endpoints. HTTP tests cover collection search, draft creation, direct links, edits, and revocation across two collections. Invitations, reader and reviewer roles, and member management screens remain open. |
 | KB-05 Drafts | In progress | Owners can save, reopen, edit, and search drafts. Stable article links and stale-edit protection are covered by HTTP tests. Templates, ownership assignment, and evidence attachments remain open. |
 | Form layout | Implemented | Inline inputs and buttons share a height. Submit actions align right, with Cancel and Delete on the left. The [Forms page](deskbook-styleguide.html#forms) documents the approved pairings. |
 
@@ -25,6 +25,10 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 | KB-05 | Ship article editor and reader | 02, 04 | A contributor can start from a FAQ, procedure, policy, or blank page, save and resume a draft, assign an owner, and attach evidence. Readers get a legible article with headings and a stable link. |
 | KB-06 | Approve and version internal articles | 05 | A reviewer approves a revision. Readers get the currently effective version. Future-dated changes take effect on schedule. History records who approved each change. Restoring a revision records a new decision. |
 | KB-07 | Deliver human search and browse | 06 | With AI disabled, employees can browse topics and search titles, aliases, and body text. Results show matching excerpts and links. Unauthorized titles, snippets, and drafts never appear. |
+
+KB-04 first moved existing drafts into each workspace’s General collection. The SQLite upgrade test verified that article IDs, content, and edit versions survived the migration.
+
+Contributor access uses the owner-only `PUT` and `DELETE /collections/{collection}/contributors/{user}` endpoints. Accounts with a grant can list or create drafts at `/collections/{collection}/articles` and use the existing article reader and editor links. The workspace home and its search still show the owner’s workspace.
 
 ### 2. Useful on first login
 

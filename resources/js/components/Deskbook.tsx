@@ -1,4 +1,4 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -10,6 +10,8 @@ interface Props {
 }
 
 export default function Deskbook({ title, workspace, signedIn = Boolean(workspace), narrow, children }: Props) {
+    const { component } = usePage();
+
     return (
         <div className="deskbook">
             <Head title={title + ' · Deskbook'} />
@@ -21,16 +23,31 @@ export default function Deskbook({ title, workspace, signedIn = Boolean(workspac
                             <span />
                             <span />
                         </span>
-                        <span className="deskbook-brand-name">{workspace ? workspace + ' Deskbook' : 'Deskbook'}</span>
+                        <span className="deskbook-wordmark">
+                            <span className="deskbook-brand-name">
+                                {workspace ? workspace + ' Deskbook' : 'Deskbook'}
+                            </span>
+                            <span className="deskbook-tagline">Company knowledge for people and agents.</span>
+                        </span>
                     </Link>
                     {signedIn && (
-                        <Form action="/logout" method="post" className="ml-auto">
-                            {({ processing }) => (
-                                <button className="deskbook-quiet" disabled={processing}>
-                                    Sign out
-                                </button>
+                        <nav className="deskbook-nav" aria-label="Workspace navigation">
+                            {workspace && (
+                                <Link href="/" aria-current={component === 'Articles/Index' ? 'page' : undefined}>
+                                    Knowledge
+                                </Link>
                             )}
-                        </Form>
+                            <details className="deskbook-account">
+                                <summary>Account</summary>
+                                <Form action="/logout" method="post" className="deskbook-account-panel">
+                                    {({ processing }) => (
+                                        <button className="deskbook-quiet" disabled={processing}>
+                                            Sign out
+                                        </button>
+                                    )}
+                                </Form>
+                            </details>
+                        </nav>
                     )}
                 </div>
             </header>

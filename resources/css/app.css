@@ -42,30 +42,46 @@
 .deskbook-bar {
     min-height: 66px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.75rem;
 }
 
 .deskbook-brand {
     display: inline-flex;
     min-width: 0;
-    align-items: center;
-    gap: 0.875rem;
-    font-size: 1.4375rem;
-    font-weight: 700;
-    letter-spacing: -0.045em;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.deskbook-wordmark {
+    min-width: 0;
 }
 
 .deskbook-brand-name {
+    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+}
+
+.deskbook-tagline {
+    display: block;
+    color: var(--pale);
+    font-size: 0.8125rem;
 }
 
 .deskbook-mark {
     display: flex;
     flex: none;
     gap: 3px;
+    margin-block-start: 0.25rem;
     transform: skew(-12deg);
 }
 
@@ -83,12 +99,61 @@
     height: 11px;
 }
 
-.deskbook-header .deskbook-quiet {
-    color: var(--surface);
+.deskbook-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
 }
 
-.deskbook-header .deskbook-quiet:hover {
+.deskbook-nav > a,
+.deskbook-account summary {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+}
+
+.deskbook-nav > a:hover,
+.deskbook-nav > a[aria-current='page'],
+.deskbook-account summary:hover,
+.deskbook-account[open] summary {
     background: var(--accent);
+}
+
+.deskbook-account {
+    position: relative;
+}
+
+.deskbook-account summary {
+    cursor: pointer;
+}
+
+.deskbook-account summary::after {
+    content: ' ▾';
+}
+
+.deskbook-account summary::-webkit-details-marker {
+    display: none;
+}
+
+.deskbook-account-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-end: 0;
+    z-index: 2;
+    min-width: 10rem;
+    padding: 0.5rem;
+    border: 1px solid var(--edge);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 22px #0002;
+}
+
+.deskbook-account-panel .deskbook-quiet {
+    width: 100%;
+    justify-content: flex-start;
 }
 
 .deskbook-main {
@@ -258,6 +323,10 @@
 
 .deskbook-header :focus-visible {
     outline-color: var(--bright);
+}
+
+.deskbook-account-panel :focus-visible {
+    outline-color: var(--accent);
 }
 
 .deskbook button:disabled {
