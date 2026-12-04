@@ -89,8 +89,10 @@ pub async fn store(Authenticated(user): Authenticated<User>, Valid(form): Valid<
         return Ok(redirect!(workspaces::create));
     };
 
+    let collection = workspace.general_collection().await?;
     let article = create!(Article {
         workspace_id: workspace.id,
+        collection_id: collection.id,
         ..form
     })
     .await?;

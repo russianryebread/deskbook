@@ -5,6 +5,15 @@
 
 IDs are stable. Dependencies are immediate prerequisites. Each row describes one deliverable and its acceptance test.
 
+### Implementation progress
+
+| Work | Status | Verified or remaining |
+|---|---|---|
+| KB-03 Foundation | In progress | React pages, session authentication, authorization, and migrations are covered by local HTTP tests. PostgreSQL and the staging queue job still need verification. |
+| KB-04 Workspace access | In progress | Owners can sign in and create a private workspace. New workspaces get a General collection. A SQLite upgrade test verified that existing drafts move into General with their article IDs, contents, and edit versions intact. Invitations, collection roles, and membership removal remain open. |
+| KB-05 Drafts | In progress | Owners can save, reopen, edit, and search drafts. Stable article links and stale-edit protection are covered by HTTP tests. Templates, ownership assignment, and evidence attachments remain open. |
+| Form layout | Implemented | Inline inputs and buttons share a height. Submit actions align right, with Cancel and Delete on the left. The [Forms page](deskbook-styleguide.html#forms) documents the approved pairings. |
+
 ### 1. Internal knowledge base
 
 | ID | Deliverable | Depends on | Acceptance criteria |

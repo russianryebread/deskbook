@@ -2,7 +2,7 @@ use laravel::auth::{Access, policy};
 use laravel::model::model;
 use laravel::time::Timestamp;
 
-use crate::models::User;
+use crate::models::{Collection, User};
 
 #[model]
 pub struct Workspace {
@@ -11,6 +11,15 @@ pub struct Workspace {
     pub name: String,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+impl Workspace {
+    pub async fn general_collection(&self) -> laravel::Result<Collection> {
+        Collection::query()
+            .filter(Collection::workspace_id.eq(self.id) & Collection::slug.eq(Collection::GENERAL_SLUG))
+            .first_or_fail()
+            .await
+    }
 }
 
 pub struct WorkspacePolicy;

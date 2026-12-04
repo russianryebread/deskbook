@@ -55,13 +55,13 @@ export default function Edit({ workspace, article }: Props) {
                                 {errors.edit_version}
                             </p>
                         )}
-                        <div className="deskbook-actions">
-                            <button className="deskbook-primary" disabled={processing}>
-                                Save draft
-                            </button>
+                        <div className="deskbook-form-actions">
                             <Link className="deskbook-quiet" href={articleUrl}>
                                 Cancel
                             </Link>
+                            <button className="deskbook-primary" disabled={processing}>
+                                Save draft
+                            </button>
                         </div>
                     </>
                 )}

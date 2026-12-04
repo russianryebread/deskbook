@@ -18,7 +18,7 @@ export default function Index({ workspace, articles, search }: Props) {
                 <section className="deskbook-search" aria-labelledby="knowledge-search">
                     <h1 id="knowledge-search">What do you need to know?</h1>
                     <label htmlFor="draft-search">Search drafts</label>
-                    <Form key={search} action="/" method="get" className="deskbook-actions">
+                    <Form key={search} action="/" method="get" className="deskbook-inline-form">
                         <input
                             id="draft-search"
                             type="search"

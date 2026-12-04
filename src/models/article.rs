@@ -5,6 +5,7 @@ use laravel::time::Timestamp;
 pub struct Article {
     pub id: u64,
     pub workspace_id: u64,
+    pub collection_id: u64,
     pub title: String,
     pub body: Option<String>,
     #[default]

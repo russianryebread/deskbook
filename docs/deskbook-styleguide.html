@@ -4,7 +4,78 @@
 
 *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.5 "Roboto",Arial,sans-serif}main,header>div{width:min(1120px,92%);margin:auto}header{background:var(--ink);color:white}header>div{display:flex;align-items:center;gap:14px;min-height:66px}header b{font-size:23px;letter-spacing:-1px}.mark{display:flex;gap:3px;transform:skew(-12deg)}.mark i{width:6px;height:23px;background:var(--bright)}.mark i:nth-child(2){height:17px}.mark i:last-child{height:11px}header small{margin-left:auto;color:var(--pale)}.top{padding:38px 0 24px;display:flex;align-items:end;justify-content:space-between;gap:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.065em;font-weight:650}.meta{font:12px/1.5 "Roboto Mono",ui-monospace,monospace;color:#50605D}.top .meta{margin-bottom:8px}button,input{font:inherit}button{cursor:pointer}.tabs{display:flex;flex-wrap:wrap;gap:3px}.tabs button{padding:11px 17px;background:var(--pale);color:var(--ink);border:0;border-radius:8px 8px 0 0;font-weight:650}.tabs button[aria-pressed=true]{background:var(--accent);color:white}.sheet{border-top:4px solid var(--accent);background:#fff;padding:clamp(24px,4vw,48px);min-height:370px}.split{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:60px}.side{border-left:1px solid var(--edge);padding-left:24px}.side p{margin:3px 0 18px}.sheet h2{font-size:clamp(29px,4vw,46px);line-height:1.08;letter-spacing:-.05em;margin:14px 0 20px}.sheet h3{font-size:18px;margin:18px 0 6px}.lead{font-size:20px;max-width:50ch}.rule{border-top:1px solid var(--edge);margin-top:20px;padding-top:16px}.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatches span{display:flex;align-items:center;gap:7px;background:white;padding:7px 10px;font:12px "Roboto Mono",ui-monospace,monospace}.swatches i{width:17px;height:17px;border:1px solid #0002;background:var(--c)}.guide{padding:24px 0 45px}.guide h2{font-size:20px;margin:0 0 12px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}.rules p{color:#41524E;font-size:14px;margin:4px 0}.change{border-left:4px solid var(--accent);padding:10px 15px;background:var(--pale);margin:10px 0}.change.old{border-color:#CCD4D1;background:#F3F5F4}.label{display:inline-block;padding:3px 8px;background:var(--pale);color:var(--accent);font:600 12px/1.5 "Roboto",Arial,sans-serif}.review{background:#ffe8b8;color:#624209}.source{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.list button{display:block;width:100%;text-align:left;background:white;color:var(--accent);padding:14px 0;border:0;border-top:1px solid var(--edge);font-weight:650}.list small{display:block;font-weight:400;color:#50605D}.query{width:100%;padding:12px;border:1px solid #778982;margin:10px 0 20px}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}@media(max-width:700px){.split,.rules{grid-template-columns:1fr;gap:18px}.side{border-left:0;border-top:1px solid var(--edge);padding:14px 0 0}.top{display:block}.tabs button{font-size:13px;padding:10px}.sheet{padding:22px}.top>.meta{margin-top:12px}}
 
-.picker{display:flex;gap:6px;flex-wrap:wrap}.picker button{font:600 13px "Roboto",Arial,sans-serif;border:1px solid var(--edge);border-radius:20px;background:white;color:var(--ink);padding:8px 12px;display:flex;align-items:center;gap:7px}.picker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}.picker i{width:12px;height:12px;border-radius:50%;background:var(--dot)}@media(max-width:700px){.picker{margin-top:16px}}.settings{position:relative}.settings summary{cursor:pointer;padding:8px}.settings summary:focus-visible{outline:2px solid white}.settings-panel{position:absolute;right:0;top:100%;z-index:2;width:min(340px,90vw);background:white;color:var(--ink);padding:16px;border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 22px #0002}.settings-panel .picker{margin-top:10px}</style><header><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Acme Deskbook</b><small>Company knowledge for people and agents.</small><details class="settings"><summary>Settings</summary><div class="settings-panel"><strong>Brand colors</strong><div class="picker" role="group" aria-label="Compare color palettes"><button data-choice="0" aria-pressed="false"><i aria-hidden="true" style="--dot:#09666B"></i>Deep teal</button><button data-choice="1" aria-pressed="true"><i aria-hidden="true" style="--dot:#165C91"></i>Harbor blue</button><button data-choice="2" aria-pressed="false"><i aria-hidden="true" style="--dot:#286544"></i>Spruce</button></div></div></details></div></header><main><div class="top"><div><div class="meta">Support &nbsp; / &nbsp; Billing</div><h1>Billing handbook</h1></div></div><nav class="tabs" aria-label="Sample screens"><button data-tab="browse">Find an answer</button><button data-tab="read" aria-pressed="true">Article</button><button data-tab="review">Review a change</button><button data-tab="public">Customer view</button></nav>
+.picker{display:flex;gap:6px;flex-wrap:wrap}.picker button{font:600 13px "Roboto",Arial,sans-serif;border:1px solid var(--edge);border-radius:20px;background:white;color:var(--ink);padding:8px 12px;display:flex;align-items:center;gap:7px}.picker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}.picker i{width:12px;height:12px;border-radius:50%;background:var(--dot)}@media(max-width:700px){.picker{margin-top:16px}}.settings{position:relative}.settings summary{cursor:pointer;padding:8px}.settings summary:focus-visible{outline:2px solid white}.settings-panel{position:absolute;right:0;top:100%;z-index:2;width:min(340px,90vw);background:white;color:var(--ink);padding:16px;border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 22px #0002}.settings-panel .picker{margin-top:10px}
+.guide-nav {
+  width: min(1120px, 92%);
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.guide-nav a {
+  padding: 8px 14px;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+.guide-nav a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+.guide-nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.form-examples {
+  --control-height: 3.125rem;
+  --danger: #9c302b;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.form-example { padding: 24px; background: white; border-top: 4px solid var(--accent); }
+.form-example h3 { margin-bottom: 12px; font-size: 18px; }
+.form-example label { display: block; margin-bottom: 6px; font-weight: 600; }
+.form-example input, .form-example button {
+  min-height: var(--control-height);
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+}
+.form-example input {
+  width: 100%;
+  min-width: 0;
+  border-color: #778982;
+  color: var(--ink);
+}
+.form-example button { background: var(--accent); color: white; font-weight: 600; }
+.form-example .form-cancel { background: white; color: var(--ink); border-color: var(--edge); }
+.form-example .form-delete { background: white; color: var(--danger); border-color: currentColor; }
+.form-example .form-inline, .form-example .form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.form-example .form-inline input { flex: 1 1 12rem; }
+.form-example .form-footer { margin-top: 12px; }
+.form-example .form-submit { margin-inline-start: auto; }
+@media (max-width: 700px) { .form-examples { grid-template-columns: 1fr; } }
+.top-bar-example { background: var(--ink); color: white; }
+.top-bar-example-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 16px; }
+.top-bar-brand { display: flex; align-items: flex-start; gap: 12px; }
+.top-bar-brand .mark { margin-top: 4px; }
+.top-bar-brand b { display: block; font-size: 23px; line-height: 1.2; letter-spacing: -1px; }
+.top-bar-brand small { display: block; color: var(--pale); }
+.top-bar-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-inline-start: auto; }
+.top-bar-links a, .top-bar-links summary { display: block; padding: 8px 12px; color: inherit; text-decoration: none; border-radius: 6px; }
+.top-bar-links a:hover, .top-bar-links summary:hover, .top-bar-links [aria-current="page"] { background: var(--accent); }
+.top-bar-links a:focus-visible, .top-bar-links summary:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.top-bar-links summary::after { content: ' ▾'; }
+</style><header><div><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Acme Deskbook</b><small>Company knowledge for people and agents.</small><details class="settings"><summary>Settings</summary><div class="settings-panel"><strong>Brand colors</strong><div class="picker" role="group" aria-label="Compare color palettes"><button data-choice="0" aria-pressed="false"><i aria-hidden="true" style="--dot:#09666B"></i>Deep teal</button><button data-choice="1" aria-pressed="true"><i aria-hidden="true" style="--dot:#165C91"></i>Harbor blue</button><button data-choice="2" aria-pressed="false"><i aria-hidden="true" style="--dot:#286544"></i>Spruce</button></div></div></details></div></header>
+<nav class="guide-nav" aria-label="Style guide">
+  <a href="#overview" aria-current="page">Overview</a>
+  <a href="#forms">Forms</a>
+</nav>
+<main id="overview"><div class="top"><div><div class="meta">Support &nbsp; / &nbsp; Billing</div><h1>Billing handbook</h1></div></div><nav class="tabs" aria-label="Sample screens"><button data-tab="browse">Find an answer</button><button data-tab="read" aria-pressed="true">Article</button><button data-tab="review">Review a change</button><button data-tab="public">Customer view</button></nav>
 <div class="sheet"><section id="read" class="split"><div><span class="label">Internal edition</span><h2>Cancellation policy</h2><p class="lead">Customers can cancel anytime. Access continues through the end of their paid billing period.</p><div class="rule"><h3>Accidental renewals</h3><p>Send the renewal date and invoice to the support manager. Record the decision on the customer’s account.</p></div></div><aside class="side"><span class="meta">Article owner</span><p>Support operations</p><span class="meta">Current revision</span><p>04 · Approved</p><span class="meta">Source</span><p>Billing operations manual</p></aside></section>
 <section id="browse" hidden><span class="meta">Knowledge search</span><h2>Find an answer</h2><label for="query">Search the billing handbook</label><input id="query" class="query" placeholder="Try “renewal”"><div class="list"><button data-item="cancellation policy cancel renewal refund">Cancellation policy<small>Access after cancellation and accidental renewals</small></button><button data-item="invoice copy receipt">Request an invoice copy<small>Where customers can download a receipt</small></button></div><p id="empty" hidden>No matching articles. Try “invoice” or “cancel”.</p></section>
 <section id="invoice" hidden><span class="label">Internal edition</span><h2>Request an invoice copy</h2><p class="lead">Direct the customer to Billing → Invoices. They can open a paid invoice and download a receipt.</p></section>
@@ -33,7 +104,94 @@
     </div>
   </div>
 </section>
+
+<section class="guide" id="proposed-top-bar" aria-labelledby="top-bar-pattern">
+  <h2 id="top-bar-pattern">Top bar navigation <span class="label review">Proposed</span></h2>
+  <div class="top-bar-example">
+    <div class="top-bar-example-inner">
+      <div class="top-bar-brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>Acme Deskbook</b><small>Company knowledge for people and agents.</small></span>
+      </div>
+      <nav class="top-bar-links" aria-label="Proposed style guide navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#forms">Forms</a>
+        <details class="settings">
+          <summary>Settings</summary>
+          <div class="settings-panel">
+            <strong>Brand colors</strong>
+            <div class="picker" role="group" aria-label="Compare color palettes">
+              <button type="button" data-choice="0" aria-pressed="false"><i aria-hidden="true" style="--dot:#09666B"></i>Deep teal</button>
+              <button type="button" data-choice="1" aria-pressed="true"><i aria-hidden="true" style="--dot:#165C91"></i>Harbor blue</button>
+              <button type="button" data-choice="2" aria-pressed="false"><i aria-hidden="true" style="--dot:#286544"></i>Spruce</button>
+            </div>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </div>
+  <div class="rules">
+    <div><b>Style guide</b><p>Put Overview and Forms in the top bar alongside Settings. Keep the palette picker in the Settings dropdown.</p></div>
+    <div><b>Signed-in workspace</b><p>Use Knowledge in the same navigation area and an Account dropdown for Sign out. Add account and workspace settings links when those pages are available.</p></div>
+    <div><b>Small screens</b><p>Keep the tagline below the wordmark and let the navigation wrap onto a second line within the top bar.</p></div>
+  </div>
+</section>
+
+</main>
+<main id="forms" hidden>
+  <div class="top"><h1>Forms</h1></div>
+  <p>Give inline fields and buttons the same 50 px height. Keep button widths sized to their labels. Align form actions to the right. Place Cancel and Delete on the left.</p>
+  <div class="form-examples">
+    <div class="form-example">
+      <h3>Inline search</h3>
+      <label for="example-search">Search drafts</label>
+      <div class="form-inline">
+        <input id="example-search" type="search" placeholder="Search by title or content">
+        <button class="form-submit" type="button">Search</button>
+      </div>
+    </div>
+    <div class="form-example">
+      <h3>Single action</h3>
+      <label for="example-workspace">Workspace name</label>
+      <input id="example-workspace" value="Acme">
+      <div class="form-footer">
+        <button class="form-submit" type="button">Create workspace</button>
+      </div>
+    </div>
+    <div class="form-example">
+      <h3>Save and cancel</h3>
+      <label for="example-draft-title">Draft title</label>
+      <input id="example-draft-title" value="Cancellation policy">
+      <div class="form-footer">
+        <button class="form-cancel" type="button">Cancel</button>
+        <button class="form-submit" type="button">Save draft</button>
+      </div>
+    </div>
+    <div class="form-example">
+      <h3>Save and delete</h3>
+      <label for="example-collection">Collection name</label>
+      <input id="example-collection" value="Billing">
+      <div class="form-footer">
+        <button class="form-delete" type="button">Delete collection</button>
+        <button class="form-submit" type="button">Save changes</button>
+      </div>
+    </div>
+  </div>
 </main><script>
+const pageLinks = [...document.querySelectorAll('.guide-nav a')];
+function showPage() {
+  const activePage = location.hash === '#forms' ? 'forms' : 'overview';
+  for (const link of pageLinks) {
+    const page = link.hash.slice(1);
+    const active = page === activePage;
+    document.getElementById(page).hidden = !active;
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
 const choices = [...document.querySelectorAll('[data-choice]')];
 function selectPalette(choice) {
   document.documentElement.dataset.palette = choice;

@@ -21,6 +21,7 @@
     --muted: #50605d;
     --control-edge: #778982;
     --surface: #fff;
+    --form-control-height: 3.125rem;
     min-height: 100vh;
     background: var(--canvas);
     color: var(--ink);
@@ -138,7 +139,8 @@
     margin-bottom: 1.25rem;
 }
 
-.deskbook-actions,
+.deskbook-form-actions,
+.deskbook-inline-form,
 .deskbook-section-title {
     display: flex;
     flex-wrap: wrap;
@@ -146,7 +148,7 @@
     gap: 0.65rem;
 }
 
-.deskbook-actions > input {
+.deskbook-inline-form > input {
     flex: 1 1 10rem;
     min-width: 0;
 }
@@ -163,7 +165,19 @@
 }
 
 .deskbook-form > button {
-    justify-self: start;
+    justify-self: end;
+}
+
+.deskbook-form-actions > button,
+.deskbook-inline-form > button:first-of-type {
+    margin-inline-start: auto;
+}
+
+.deskbook input:not([type='hidden']),
+.deskbook-inline-form > :is(button, a),
+.deskbook-form > button,
+.deskbook-form-actions > :is(button, a) {
+    min-height: var(--form-control-height);
 }
 
 .deskbook-field {

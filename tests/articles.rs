@@ -1,15 +1,18 @@
-use app::models::{Article, User, Workspace};
-use laravel::model::create;
+use app::models::{Article, Collection, User, Workspace};
 use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn an_owner_can_save_reopen_edit_and_search_a_draft(app: Application) -> laravel::Result<()> {
     let owner = User::factory().create().await?;
-    let workspace = create!(Workspace {
-        owner_id: owner.id,
-        name: "Acme"
-    })
-    .await?;
+    app.post("/workspace")
+        .acting_as(&owner)
+        .form([("name", "Acme")])
+        .await
+        .assert_redirect_to("/");
+    let workspace = Workspace::query()
+        .filter(Workspace::owner_id.eq(owner.id))
+        .first_or_fail()
+        .await?;
 
     app.post("/articles")
         .acting_as(&owner)
@@ -27,6 +30,9 @@ async fn an_owner_can_save_reopen_edit_and_search_a_draft(app: Application) -> l
         .filter(Article::workspace_id.eq(workspace.id))
         .first_or_fail()
         .await?;
+    let collection = Collection::find_or_fail(draft.collection_id).await?;
+    assert_eq!(collection.workspace_id, workspace.id);
+    assert_eq!(collection.name, "General");
     let url = format!("/articles/{}", draft.id);
     let edit_url = format!("{url}/edit");
     app.get(&url)
@@ -79,21 +85,29 @@ async fn an_owner_can_save_reopen_edit_and_search_a_draft(app: Application) -> l
 async fn drafts_are_private_to_their_workspace(app: Application) -> laravel::Result<()> {
     let owner = User::factory().create().await?;
     let outsider = User::factory().create().await?;
-    let workspace = create!(Workspace {
-        owner_id: owner.id,
-        name: "Acme"
-    })
-    .await?;
-    create!(Workspace {
-        owner_id: outsider.id,
-        name: "Another company"
-    })
-    .await?;
-    let draft = create!(Article {
-        workspace_id: workspace.id,
-        title: "Private policy"
-    })
-    .await?;
+    app.post("/workspace")
+        .acting_as(&owner)
+        .form([("name", "Acme")])
+        .await
+        .assert_redirect_to("/");
+    let workspace = Workspace::query()
+        .filter(Workspace::owner_id.eq(owner.id))
+        .first_or_fail()
+        .await?;
+    app.post("/workspace")
+        .acting_as(&outsider)
+        .form([("name", "Another company")])
+        .await
+        .assert_redirect_to("/");
+    app.post("/articles")
+        .acting_as(&owner)
+        .form([("title", "Private policy")])
+        .await
+        .assert_redirect();
+    let draft = Article::query()
+        .filter(Article::workspace_id.eq(workspace.id))
+        .first_or_fail()
+        .await?;
     let url = format!("/articles/{}", draft.id);
 
     app.get(&url).await.assert_redirect_to("/login");
