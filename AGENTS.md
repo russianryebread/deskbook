@@ -9,6 +9,12 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - Write detailed commit messages explaining what changed and why.
 - Add code comments only when absolutely necessary. First consider why the code is unclear and whether clearer names or structure can express the intent.
 
+## UI design and approval
+
+- Use the [Deskbook visual style guide](docs/deskbook-styleguide.html) for every user-facing UI, including account screens, workspace setup, internal tools, public pages, and embedded experiences. Reuse its typography, color tokens, layout, components, and interaction states.
+- When a UI needs a pattern the guide does not cover, add the proposed pattern and an example to the style guide itself. Mark it as proposed until approved.
+- Show the proposed UI change for explicit approval before implementing it, including changes that use existing guide patterns. Include any proposed guide additions in the same review.
+
 ## Project Layout
 
 - `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.

@@ -1,3 +1,21 @@
+# Deskbook
+
+Deskbook is a private knowledge base built with Laravel for Rust, Inertia, and React. The initial workflow supports signing in, creating an owner-only workspace, drafting articles, and searching saved drafts by title or content.
+
+## Local development
+
+```sh
+npm ci
+docker compose up -d --wait db
+laravel key:generate
+laravel migrate
+npm run dev
+```
+
+Run `laravel key:generate` when setting up a fresh checkout without an application key. Open [Deskbook](http://localhost:8000), create an account and workspace, and select **Write an article**.
+
+The [delivery tickets](docs/delivery-tickets.md) track invitations, collection permissions, review, and publishing.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 ## About Laravel

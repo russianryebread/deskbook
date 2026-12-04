@@ -7,8 +7,313 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans: 'Roboto', Arial, sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, monospace;
+}
+
+.deskbook {
+    --ink: #142f46;
+    --canvas: #eff5f9;
+    --accent: #165c91;
+    --pale: #ddecf6;
+    --bright: #92cced;
+    --edge: #c4d7e3;
+    --muted: #50605d;
+    --control-edge: #778982;
+    --surface: #fff;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+.deskbook-header {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+.deskbook-bar,
+.deskbook-main {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.deskbook-bar {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.deskbook-brand {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.deskbook-brand-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.deskbook-mark {
+    display: flex;
+    flex: none;
+    gap: 3px;
+    transform: skew(-12deg);
+}
+
+.deskbook-mark span {
+    width: 6px;
+    height: 23px;
+    background: var(--bright);
+}
+
+.deskbook-mark span:nth-child(2) {
+    height: 17px;
+}
+
+.deskbook-mark span:last-child {
+    height: 11px;
+}
+
+.deskbook-header .deskbook-quiet {
+    color: var(--surface);
+}
+
+.deskbook-header .deskbook-quiet:hover {
+    background: var(--accent);
+}
+
+.deskbook-main {
+    padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.deskbook-narrow {
+    max-width: 30rem;
+}
+
+.deskbook h1 {
+    font-size: clamp(2.375rem, 6vw, 4.5rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
+}
+
+.deskbook h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.deskbook p {
+    overflow-wrap: anywhere;
+}
+
+.deskbook-panel {
+    border-top: 4px solid var(--accent);
+    background: var(--surface);
+    padding: clamp(1.375rem, 4vw, 3rem);
+}
+
+.deskbook-search {
+    border-bottom: 1px solid var(--edge);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.deskbook-search label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+}
+
+.deskbook-search h1,
+.deskbook-article h1 {
+    margin-bottom: 1.25rem;
+}
+
+.deskbook-actions,
+.deskbook-section-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.deskbook-actions > input {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.deskbook-section-title {
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+.deskbook-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.deskbook-form > button {
+    justify-self: start;
+}
+
+.deskbook-field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.deskbook-field label {
+    font-weight: 600;
+}
+
+.deskbook input,
+.deskbook textarea {
+    width: 100%;
+    border: 1px solid var(--control-edge);
+    padding: 0.75rem;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.deskbook textarea {
+    min-height: 12rem;
+    resize: vertical;
+}
+
+.deskbook [aria-invalid='true'] {
+    border-color: var(--ink);
+}
+
+.deskbook-error {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.deskbook-primary,
+.deskbook-secondary,
+.deskbook-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0.35rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.deskbook-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.deskbook-primary:hover {
+    background: var(--ink);
+}
+
+.deskbook-secondary {
+    border-color: var(--edge);
+    background: var(--surface);
+}
+
+.deskbook-secondary:hover,
+.deskbook-quiet:hover,
+.deskbook-list a:hover {
+    background: var(--pale);
+}
+
+.deskbook-caption,
+.deskbook-empty {
+    color: var(--muted);
+}
+
+.deskbook :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.deskbook-header :focus-visible {
+    outline-color: var(--bright);
+}
+
+.deskbook button:disabled {
+    opacity: 0.6;
+}
+
+.deskbook-caption {
+    margin-top: 0.8rem;
+    font-size: 0.925rem;
+}
+
+.deskbook-caption a,
+.deskbook-pagination a,
+.deskbook-back {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.deskbook-back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.deskbook-status {
+    justify-self: start;
+    padding: 0.1875rem 0.5rem;
+    background: var(--pale);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.deskbook-list li {
+    border-top: 1px solid var(--edge);
+}
+
+.deskbook-list a {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.deskbook-list a,
+.deskbook-empty {
+    display: block;
+    padding: 0.875rem 0;
+    overflow-wrap: anywhere;
+}
+
+.deskbook-pagination {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.deskbook-prose {
+    max-width: 65ch;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.deskbook-article h1 {
+    font-size: clamp(1.8125rem, 4vw, 2.875rem);
+}
+
+.deskbook-error-code {
+    margin-bottom: 0.875rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
 }

@@ -1,10 +1,32 @@
-use laravel::http::middleware::PreventRequestForgery;
+use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::http::middleware::{PreventRequestForgery, Throttle};
 use laravel::prelude::*;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::{articles, registrations, sessions, workspaces};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/login", sessions::create);
+        route
+            .post("/login", sessions::store)
+            .middleware(Throttle::per_minute(10).bucket("login"));
+        route.get("/register", registrations::create);
+        route
+            .post("/register", registrations::store)
+            .middleware(Throttle::per_minute(5).bucket("registration"));
+    });
+
+    route.middleware(Authenticate).group(|route| {
+        route.get("/", articles::index);
+        route.post("/logout", sessions::destroy);
+        route.get("/workspace/create", workspaces::create);
+        route.post("/workspace", workspaces::store);
+        route.get("/articles/create", articles::create);
+        route.post("/articles", articles::store);
+        route.get("/articles/{article}", articles::show);
+        route.get("/articles/{article}/edit", articles::edit);
+        route.put("/articles/{article}", articles::update);
+    });
 
     route
         .fallback(async || laravel::abort(404))
