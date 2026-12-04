@@ -10,7 +10,15 @@ A support lead writes the cancellation policy once, including an exception a man
 
 **Knowledge model.** A workspace owns collections. Each article has a stable link, owner, draft, and approved revision history. A suggestion records the base revision, intended audience, evidence, author, and decision. A public edition has independent approval and revision history. Readers, contributors, reviewers, and public publishers have distinct permissions. One person can hold multiple roles.
 
-**AI integrations.** Remote MCP connects Claude and OpenAI agents to permission-scoped search, reading, and suggestions. Separately, the company selects OpenAI or Anthropic to generate answers in customer chat. Customer retrieval runs against a dedicated index of published editions. Provider selection never changes what information a caller can retrieve.
+**AI integrations.** Remote MCP connects Claude, ChatGPT, Grok, and compatible API agents to permission-scoped search, reading, and suggestions. Separately, the company selects OpenAI or Anthropic to generate answers in customer chat. Customer retrieval runs against a dedicated index of published editions. Provider selection never changes what information a caller can retrieve.
+
+## Save an answer from a conversation
+
+With the Deskbook connector enabled, an employee can say “add this to our KB” or “add to Deskbook” after explaining a company process. Deskbook suggests a title and collection, captures the question and reusable answer, and preserves any conditions or exceptions. The employee can finish in chat without opening an editor or choosing tags.
+
+If an approved article already answers the question, the bot replies with its link. If the conversation changes the answer, it proposes an edit to that article. A new topic becomes an internal draft. The bot returns a review link and identifies what is pending. A human reviewer decides when the answer becomes available to teammates.
+
+For example, someone explains account recovery in Claude and asks to save it. After approval, a teammate in a fresh Grok or ChatGPT conversation asks “How does a customer get back in if they lost access to their old inbox?” The connected bot searches Deskbook and cites the approved procedure, even though the teammate never mentions Deskbook or uses the article title.
 
 ## Project references
 

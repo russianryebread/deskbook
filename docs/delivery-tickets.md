@@ -30,10 +30,10 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 | ID | Deliverable | Depends on | Acceptance criteria |
 |---|---|---|---|
 | KB-11 | Connect remote MCP identities | 04 | Employee connections inherit employee permissions. Admins create named, revocable bot identities scoped by collection and by action. |
-| KB-12 | Expose search and read tools | 07, 11 | Claude and an OpenAI Responses API agent can find and read approved articles. Results include section, link, and revision. Direct and historical reads enforce current permissions. |
-| KB-13 | Accept and track agent suggestions | 06, 11 | Agents propose additions, edits, or retirement with evidence and base revision where applicable. Retries return the same proposal. Agents can check status and feedback. Pending proposals stay out of retrieval. |
+| KB-12 | Expose search and read tools | 07, 11 | In a connected chat, an ordinary company question triggers a Deskbook lookup without an explicit search command. Index approved question wording, aliases, and topic terms so paraphrases find the relevant passage. Verify search and read through the OpenAI Responses API as well. Results include section, link, and revision. Direct and historical reads enforce current permissions. |
+| KB-13 | Capture conversations and track agent suggestions | 06, 12 | Agents propose additions, edits, or retirement with evidence and base revision where applicable. Retries return the same proposal. Agents can check status and feedback. Pending proposals stay out of retrieval. On “add this to our KB” or “add to Deskbook,” capture the reusable question, answer, and exceptions while omitting unrelated conversation. Suggest a title and permitted collection. Link an existing answer, propose an edit when facts differ, or create an internal draft for a new topic. Reply with the article or review link and its status. |
 | KB-14 | Deliver the human review inbox | 02, 13 | Reviewers see changed wording, evidence, author, and audience. They can edit and approve, decline, or request changes. Overlapping edits require resolution. Concurrent approvals create one recorded decision. |
-| KB-15 | Validate the correction loop | 12, 14 | In both clients, read a policy, suggest a correction, verify the old answer while pending, approve as a human, and retrieve the new revision. Repeat with rejection and revoked access. |
+| KB-15 | Validate capture and retrieval across chat apps | 12, 14 | Run the capture flow in the Claude, ChatGPT, and Grok chat apps in turn. After approval, have another employee ask a paraphrase in a fresh conversation in a different app. Verify it cites the approved revision without naming Deskbook. Repeat with an existing answer, a correction, rejection, and revoked access. While a correction is pending, verify readers still get the effective revision. |
 
 ### 4. Public help center and customer chat
 
@@ -45,6 +45,24 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 | KB-19 | Ship cited customer chat | 18 | Hosted and embedded chat cite public sources, ask clarifying questions, and offer a configured support handoff for missing answers. Both providers pass the scenarios. Article search works during a provider outage. |
 | KB-20 | Preview both audiences and run pilot | 10, 15, 19 | Owners can test original onboarding questions as employee and visitor. Test two companies with overlapping titles across chat, search, links, caches, and attachments. Verify private material never enters public model requests. |
 
+### 5. Slack integration
+
+| ID | Deliverable | Depends on | Acceptance criteria |
+|---|---|---|---|
+| KB-26 | [Install Deskbook in Slack and ask with @deskbook](#kb-26-install-deskbook-in-slack-and-ask-with-deskbook) | 07 | A Deskbook admin connects a Slack workspace from Settings. A linked employee mentions `@deskbook` in a channel the app has joined and receives a private Slack answer with links to approved sources they can access. |
+
+#### KB-26 Install Deskbook in Slack and ask with @deskbook
+
+An employee can ask `@deskbook What's our expense reimbursement policy?` from a Slack channel and get a short, sourced answer in their private conversation with Deskbook. This lets employees ask from a shared channel even when the answer contains restricted knowledge.
+
+- **Install and disconnect.** Add an **Add to Slack** button and connection status under Settings → Integrations. A Deskbook admin completes Slack OAuth with workspace approval where required. Bind each Slack installation to one Deskbook workspace. Request only the bot scopes needed for mentions and replies, protect stored tokens, and stop queued and new answers after disconnect, uninstall, or token revocation.
+- **Link accounts.** When an employee first mentions the app, send a private link to connect their verified Slack identity to their signed-in Deskbook account. Scope the mapping to the installation and check current workspace membership and collection permissions on every answer. Unlinked users, removed members, and users from another Slack organization receive no company content.
+- **Answer from approved knowledge.** Reuse Deskbook's permission-scoped retrieval. Answer from approved, currently effective revisions and cite stable Deskbook article links. If there is no supported answer, say so. If generation is unavailable, return authorized matching article links when available. Keep answers, source titles, excerpts, and link previews out of the originating channel.
+- **Handle retries and outages.** Verify Slack signatures, durably queue accepted mentions, and acknowledge Slack within three seconds. Deduplicate by Slack event ID, ignore bot events, and honor Slack rate limits. Handle temporary failures with bounded retries. Record delivery status and failures without logging questions, answer text, or tokens.
+- **Verify with two workspaces.** Install the app, link an employee, and ask the same question in two workspaces with different answers. Test restricted sources, an unlinked requester, revoked collection access, duplicate deliveries, provider failure, and uninstall with a queued answer. Confirm that citations open only for authorized readers and that each retried mention yields at most one reply.
+
+[Slack OAuth](https://docs.slack.dev/authentication/installing-with-oauth/) · [Mention events](https://docs.slack.dev/reference/events/app_mention/) · [Events API](https://docs.slack.dev/apis/events-api/) · [Request verification](https://docs.slack.dev/authentication/verifying-requests-from-slack/) · [Posting replies](https://docs.slack.dev/reference/methods/chat.postMessage/)
+
 **Later tickets.** KB-21 groups unanswered questions into assignable drafts. KB-22 saves pilot questions as regression checks. KB-23 adds owner review reminders. KB-24 proposes updates when a connected source changes. KB-25 exports Markdown, revisions, and audience metadata.
 
-**Start with KB-01 through KB-03 in parallel.** Release to the pilot when a new owner can teach an answer unaided, both agent clients complete the correction loop, and the private-exception scenario passes for employees and customers.
+**Start with KB-01 through KB-03 in parallel.** Release to the pilot when a new owner can teach an answer unaided, Claude, ChatGPT, and Grok pass the cross-app capture and retrieval tests, and the private-exception scenario passes for employees and customers.
