@@ -3,7 +3,7 @@ use laravel::db::Condition;
 use laravel::model::model;
 use laravel::time::Timestamp;
 
-use crate::models::{CollectionContributor, User, Workspace};
+use crate::models::{CollectionContributor, User, Workspace, WorkspacePolicy};
 
 #[model]
 pub struct Collection {
@@ -34,6 +34,11 @@ pub struct CollectionPolicy;
 
 #[policy]
 impl CollectionPolicy {
+    pub async fn manage_access(user: &User, collection: &Collection) -> laravel::Result<Access> {
+        let workspace = Workspace::find_or_fail(collection.workspace_id).await?;
+        Ok(WorkspacePolicy::access(user, &workspace))
+    }
+
     pub async fn contribute(user: &User, collection: &Collection) -> laravel::Result<Access> {
         let allowed = Collection::query()
             .filter(Collection::id.eq(collection.id) & Collection::accessible_for_drafting(user.id))

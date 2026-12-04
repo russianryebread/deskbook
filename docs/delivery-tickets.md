@@ -9,8 +9,8 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 
 | Work | Status | Verified or remaining |
 |---|---|---|
-| KB-03 Foundation | In progress | React pages, session authentication, authorization, and migrations are covered by local HTTP tests. PostgreSQL and the staging queue job still need verification. |
-| KB-04 Workspace access | In progress | Owners can grant or revoke contributor access for an existing account through authenticated collection endpoints. HTTP tests cover collection search, draft creation, direct links, edits, and revocation across two collections. Invitations, reader and reviewer roles, and member management screens remain open. |
+| KB-03 Foundation | In progress | React pages, session authentication, authorization, and migrations passed the local PostgreSQL suite. The staging queue job still needs verification. |
+| KB-04 Workspace access | In progress | Owners can grant or revoke contributor access and issue or cancel collection invitations through authenticated endpoints. HTTP tests cover invitation acceptance, expiry, revocation, and draft access across collections. Invitation delivery, reader and reviewer roles, and member management screens remain open. |
 | KB-05 Drafts | In progress | Owners can save, reopen, edit, and search drafts. Stable article links and stale-edit protection are covered by HTTP tests. Templates, ownership assignment, and evidence attachments remain open. |
 | Form layout | Implemented | Inline inputs and buttons share a height. Submit actions align right, with Cancel and Delete on the left. The [Forms page](deskbook-styleguide.html#forms) documents the approved pairings. |
 
@@ -29,6 +29,8 @@ IDs are stable. Dependencies are immediate prerequisites. Each row describes one
 KB-04 first moved existing drafts into each workspace’s General collection. The SQLite upgrade test verified that article IDs, content, and edit versions survived the migration.
 
 Contributor access uses the owner-only `PUT` and `DELETE /collections/{collection}/contributors/{user}` endpoints. Accounts with a grant can list or create drafts at `/collections/{collection}/articles` and use the existing article reader and editor links. The workspace home and its search still show the owner’s workspace.
+
+Owners can issue or replace an invitation with `POST /collections/{collection}/invitations` and cancel it with `DELETE` on the same path. Both take an `email` body field. Issuing an invitation returns its one-time token and expiration in seven days. The owner shares the token privately. The recipient signs in with the invited email address and submits the `token` body field to `POST /collections/{collection}/invitation-acceptance`. Acceptance grants contributor access to that collection. Removing a contributor also cancels any pending invitation for their address in that collection.
 
 ### 2. Useful on first login
 

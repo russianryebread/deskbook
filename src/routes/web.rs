@@ -3,7 +3,8 @@ use laravel::http::middleware::{PreventRequestForgery, Throttle};
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    articles, collection_articles, collection_contributors, registrations, sessions, workspaces,
+    articles, collection_articles, collection_contributors, collection_invitation_acceptances, collection_invitations,
+    registrations, sessions, workspaces,
 };
 
 pub fn routes(route: &mut Router) {
@@ -37,6 +38,12 @@ pub fn routes(route: &mut Router) {
         route.delete(
             "/collections/{collection}/contributors/{user}",
             collection_contributors::destroy,
+        );
+        route.post("/collections/{collection}/invitations", collection_invitations::store);
+        route.delete("/collections/{collection}/invitations", collection_invitations::destroy);
+        route.post(
+            "/collections/{collection}/invitation-acceptance",
+            collection_invitation_acceptances::store,
         );
     });
 
